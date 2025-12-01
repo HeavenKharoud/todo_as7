@@ -1,0 +1,154 @@
+/* Import a Cute & Simple Font (Quicksand) */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+:root {
+    --color-bg: #DCC2C4;        /* Lilac Dusk - Background */
+    --color-text: #332202;      /* Mocha Latte - Text/Dark Details */
+    --color-card: #FFF8F8;      /* Very soft white/pink for task cards */
+    --color-accent: #5C4033;    /* Lighter Mocha for secondary buttons */
+    --color-success: #6B8E23;   /* Olive green for completed status */
+    --color-danger: #B22222;    /* Soft red for delete */
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--color-card);
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 20px; /* Rounded corners for cute vibe */
+    box-shadow: 0 10px 25px rgba(51, 34, 2, 0.15); /* Mocha shadow */
+    border: 2px solid var(--color-text); /* Cute illustrative border */
+}
+
+h1 {
+    text-align: center;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+/* Input Form Section */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed var(--color-bg);
+}
+
+input[type="text"] {
+    padding: 12px 15px;
+    border: 2px solid var(--color-bg);
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1em;
+    color: var(--color-text);
+    background-color: #fff;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--color-text);
+}
+
+/* Buttons (Cute Pill Shape) */
+button {
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.btn-add {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-size: 1.1em;
+    padding: 12px;
+}
+
+/* Task List Area */
+#taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Individual Task Item */
+.task-item {
+    background-color: #fff;
+    border: 1px solid var(--color-bg);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.task-item:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.task-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2em;
+}
+
+.task-content p {
+    margin: 0;
+    color: #666;
+    font-size: 0.95em;
+}
+
+/* Completed State */
+.task-item.completed .task-content {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-item.completed {
+    background-color: #f0f0f0;
+    border-color: #ddd;
+}
+
+/* Task Action Buttons Container */
+.task-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-complete { background-color: var(--color-success); color: white; flex: 1; font-size: 0.9em; }
+.btn-edit { background-color: var(--color-accent); color: white; padding: 10px 15px; }
+.btn-delete { background-color: var(--color-danger); color: white; padding: 10px 15px; }
+.btn-save { background-color: var(--color-text); color: var(--color-bg); width: 100%; margin-top: 10px;}
+
+/* Edit Mode Inputs */
+.edit-input {
+    width: 100%;
+    margin-bottom: 5px;
+    box-sizing: border-box; /* Fixes padding issues */
+}
